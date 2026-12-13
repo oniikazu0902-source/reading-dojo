@@ -2,6 +2,18 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>
+// 引っ越し：旧URL（github.io）で開いたら、この端末の記録を持って reading.uketo.me へ移る
+(function(){var K='reading-dojo-v1',F='reading-dojo-free',TO='https://reading.uketo.me/';
+try{if(/\.github\.io$/.test(location.hostname)){var d={};try{d.s=localStorage.getItem(K);d.f=localStorage.getItem(F)}catch(e){}
+location.replace(TO+(d.s||d.f?'#move='+encodeURIComponent(JSON.stringify(d)):''));return}
+var m=/[#&]move=([^&]*)/.exec(location.hash);if(!m)return;
+try{var o=JSON.parse(decodeURIComponent(m[1]));
+if(o.s){var cur=null;try{cur=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+var inc=JSON.parse(o.s);if(!cur||(inc.updatedAt||0)>(cur.updatedAt||0))localStorage.setItem(K,o.s)}
+if(o.f!=null&&localStorage.getItem(F)==null)localStorage.setItem(F,o.f)}catch(e){}
+history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fbfbf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
