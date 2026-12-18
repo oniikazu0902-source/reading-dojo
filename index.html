@@ -152,6 +152,16 @@ input,select{font:inherit;color:var(--ink);background:var(--box);border:1px soli
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--rule);background:none;border-radius:4px;padding:6px 12px;font-size:14px}
 .chip.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.weak,.miss,.wmiss{margin:0;padding:0;list-style:none}
+.weak li,.miss li{padding:10px 0;border-top:1px solid var(--rule);display:grid;gap:4px}
+.weak .bad{color:var(--red)}
+.miss .en{font-family:var(--f-en);font-size:15px;line-height:1.5}
+.miss .gap{color:var(--red)}
+.miss small{color:var(--sub);font-size:13px}
+.wmiss{display:flex;flex-wrap:wrap;gap:6px 16px}
+.wmiss .en{font-family:var(--f-en);font-size:15px;margin-right:6px}
+.wmiss small{color:var(--sub);font-size:12px}
+.sec h3{font-size:14px;margin:14px 0 4px;color:var(--sub);font-weight:500}
 .why{margin:0;padding:0;list-style:none;font-size:14px}
 .why li{padding:8px 0;border-top:1px solid var(--rule)}
 .why small{color:var(--sub);display:block}
@@ -1815,7 +1825,133 @@ Emily Chen`}],
  qs:[{q:`Why did Ms. Chen write the e-mail?`,o:[`To change a delivery method`,`To cancel an order`,`To report a defective item`,`To ask about a product's price`],ex:`change the delivery to standard shipping。配送方法の変更を頼んでいる。`},
      {q:`How much money does Ms. Chen expect to get back?`,o:[`$7`,`$5`,`$12`,`$20`],ex:`速達は12ドル。注文は38ドルで50ドルを超えないので、通常配送は5ドル。差額は 12 − 5 = 7ドル。`},
      {q:`What is indicated about next-day shipping?`,o:[`Orders must be placed in the morning.`,`It is free for orders over $50.`,`It takes two business days.`,`It is not offered in June.`],ex:`available only for orders placed before noon。before noon を in the morning と言い換えている。`},
-     {q:`When is return shipping free?`,o:[`When an item has a fault`,`When an order is over $50`,`When an item is returned within a week`,`When express shipping was chosen`],ex:`Return shipping is free if the item is defective。defective を has a fault と言い換えている。`}]}
+     {q:`When is return shipping free?`,o:[`When an item has a fault`,`When an order is over $50`,`When an item is returned within a week`,`When express shipping was chosen`],ex:`Return shipping is free if the item is defective。defective を has a fault と言い換えている。`}]},
+{id:'p6-4',u:'p6',docs:[{h:'Eメール',t:`To: All Employees
+From: Rachel Moore, Office Manager
+Subject: Office Move
+
+As you know, our team will move to the fifth floor of the Hanson Building next month. The move [1] place over the weekend of August 2. Please pack the items on your desk into the boxes provided by Friday afternoon. [2] Boxes should be clearly [3] with your name and new desk number. If you have any questions about the move, please do not hesitate to [4] me.`}],
+ qs:[{o:[`will take`,`took`,`has taken`,`taking`],ex:`引っ越しは来月の話。未来の will take place「行われる」。`},
+     {o:[`Moving company staff will carry them to the new office on Saturday.`,`The Hanson Building was built in 1985.`,`Please submit your expense reports by the end of the month.`,`Our sales grew by 10 percent this year.`],ex:`前もうしろも箱の話。箱をだれが運ぶかを伝える文が自然につながる。`},
+     {o:[`labeled`,`labeling`,`labels`,`to label`],ex:`should be のあと。箱は「ラベルを貼られる」側なので過去分詞。`},
+     {o:[`contact`,`contacting`,`contacted`,`contacts`],ex:`do not hesitate to ＋ 動詞の原形「遠慮なく〜する」。`}]},
+{id:'p6-5',u:'p6',docs:[{h:'手紙',t:`Dear Ms. Alvarez,
+
+Thank you for choosing the Harbor View Hotel for your stay from April 3 to April 6. This letter is to [1] your reservation for a double room with an ocean view. Breakfast is included in the room rate and is served in the main dining room [2] 6:30 and 10:00 A.M. [3] Check-in begins at 3 P.M. If you expect to arrive later than 10 P.M., please inform the front desk in advance. We look forward to [4] you.
+
+Sincerely,
+Thomas Reed
+Reservations Manager`}],
+ qs:[{o:[`confirm`,`confine`,`conform`,`consume`],ex:`予約を「確認する」confirm。形の似た語に注意。`},
+     {o:[`between`,`among`,`during`,`within`],ex:`between A and B「AとBのあいだ」。and があるのが合図。`},
+     {o:[`Guests may also use our fitness room at no extra charge.`,`Unfortunately, no rooms are available on those dates.`,`Your flight has been delayed by two hours.`,`Breakfast is not included in the rate.`],ex:`前後は宿泊の案内。追加のサービスを伝える文が合う。ほかは予約の確認や朝食の説明と食いちがう。`},
+     {o:[`welcoming`,`welcome`,`welcomed`,`to welcome`],ex:`look forward to の to は前置詞。うしろは -ing。`}]},
+{id:'p6-6',u:'p6',docs:[{h:'お知らせ',t:`Greenville Public Library will hold its annual book sale on Saturday, May 9. Thousands of used books, magazines, and DVDs will be available at low prices. Most items [1] between $1 and $3. All proceeds will be used to [2] new computers for the library's study room. [3] Volunteers are also needed to help set up tables on Friday evening. Those [4] in volunteering should call the library at 555-0142.`}],
+ qs:[{o:[`cost`,`costing`,`to cost`,`costly`],ex:`主語 Most items のあとに動詞がない。動詞の cost。costly は形容詞。`},
+     {o:[`purchase`,`purchasing`,`purchased`,`purchaser`],ex:`be used to ＋ 原形「〜するために使われる」。`},
+     {o:[`Donations of books are also welcome until May 1.`,`The library will be closed permanently.`,`Computers are not allowed in the study room.`,`Tickets for the concert are sold out.`],ex:`うしろの also が「本の寄付」に続いて「ボランティアも」と協力を呼びかける流れ。`},
+     {o:[`interested`,`interesting`,`interest`,`interests`],ex:`Those (who are) interested in「〜に興味がある人」。人が主語なら interested。`}]},
+{id:'p6-7',u:'p6',docs:[{h:'Eメール',t:`Subject: Changes to Your Subscription
+
+Dear Valued Customer,
+
+We are writing to inform you of an update to Daily Fresh Box, our meal-kit delivery service. Beginning June 1, deliveries will be made on Tuesdays [1] Mondays. This change will allow our suppliers to provide fresher vegetables. [2], the price of your plan will remain the same. [3] If this new schedule is not [4] for you, you can pause or cancel your subscription at any time on our Web site.`}],
+ qs:[{o:[`instead of`,`in addition to`,`because of`,`according to`],ex:`月曜「の代わりに」火曜。配達日が変わる話。`},
+     {o:[`In addition`,`As a result`,`For example`,`Otherwise`],ex:`よい知らせ（新鮮な野菜）に、もう1つよい知らせ（値段は同じ）を足している。`},
+     {o:[`We hope you enjoy the improved quality of your meals.`,`Your order has been shipped today.`,`Our office will be closed on June 1.`,`Please choose a new password.`],ex:`変更のよい点をまとめる文が合う。うしろは「合わなければ解約もできる」。`},
+     {o:[`convenient`,`convenience`,`conveniently`,`convene`],ex:`is not のあとは形容詞。convenient for 人「〜にとって都合がよい」。`}]},
+{id:'p7s-7',u:'p7s',docs:[{h:'テキストメッセージ',t:`Sarah Kim [10:02 A.M.]
+Hi Tom, the client meeting has been moved from 2 P.M. to 11 A.M. today. Can you still make it?
+
+Tom Baker [10:05 A.M.]
+I'm at the dentist right now, so I might be a little late.
+
+Sarah Kim [10:06 A.M.]
+That's OK. I'll start with the product demonstration, and you can cover the pricing when you arrive.
+
+Tom Baker [10:07 A.M.]
+Sounds good. I'll bring the updated price list.`}],
+ qs:[{q:`What is the purpose of Ms. Kim's first message?`,o:[`To report a schedule change`,`To cancel a meeting`,`To ask for a price list`,`To make a dental appointment`],ex:`会議が2時から11時に「移った」と知らせている。`},
+     {q:`At 10:06 A.M., what does Ms. Kim most likely mean when she writes, "That's OK"?`,o:[`She does not mind if Mr. Baker arrives late.`,`She will cancel the demonstration.`,`She has finished the price list.`,`She will go to the dentist.`],ex:`直前に「少し遅れるかも」とある。それに対して「大丈夫」と答えている。`},
+     {q:`What will Mr. Baker do at the meeting?`,o:[`Explain the prices`,`Give a product demonstration`,`Take notes`,`Introduce the client`],ex:`cover the pricing「値段の説明を受け持つ」。実演はキムさんがする。`}]},
+{id:'p7s-8',u:'p7s',docs:[{h:'求人広告',t:`Assistant Manager Wanted
+
+Lakeside Books, an independent bookstore in downtown Portland, is looking for an assistant manager. Responsibilities include training new staff, ordering stock, and organizing monthly author events. Applicants should have at least two years of retail experience. Knowledge of inventory software is a plus but not required. This is a full-time position with weekend work.
+
+To apply, send a resume and a cover letter to Maria Lopez at the store by March 15.`}],
+ qs:[{q:`What is NOT mentioned as a responsibility of the position?`,o:[`Designing the store's Web site`,`Training employees`,`Ordering products`,`Planning events`],ex:`書いてあるのは研修、仕入れ、イベントの3つ。ウェブサイトは出てこない。`},
+     {q:`What is a requirement for the job?`,o:[`Experience working in a store`,`Knowledge of inventory software`,`A university degree`,`The ability to work only on weekdays`],ex:`retail experience「小売りの経験」が必須。ソフトの知識はあればよいが必須ではない。`},
+     {q:`How should people apply?`,o:[`By sending documents to Ms. Lopez`,`By calling the store`,`By filling out an online form`,`By attending an interview on March 15`],ex:`履歴書と送り状をロペスさんに送る。resume and cover letter を documents と言い換えている。`}]},
+{id:'p7s-9',u:'p7s',docs:[{h:'記事',t:`Brightway Motors to Open Plant in Clarkson
+
+CLARKSON (April 2) - Brightway Motors announced yesterday that it will build a new factory in Clarkson. The plant, which will produce parts for electric vehicles, is expected to create about 600 jobs. Construction will begin this summer and is scheduled to be completed in two years.
+
+Mayor Janet Hill said the project would "bring new life to the local economy." Brightway chose Clarkson because of its location near major highways and its skilled workforce.`}],
+ qs:[{q:`What is the article mainly about?`,o:[`A company's plan to build a facility`,`The opening of a car dealership`,`The election of a new mayor`,`A highway construction project`],ex:`工場を建てる計画の記事。factory を facility と言い換えている。`},
+     {q:`According to the article, when will construction be finished?`,o:[`In about two years`,`This summer`,`Next month`,`In six months`],ex:`this summer は「始まる」とき。終わるのは2年後。`},
+     {q:`What is one reason Brightway chose Clarkson?`,o:[`Its access to major roads`,`Its low taxes`,`The mayor's personal request`,`Its large shopping centers`],ex:`location near major highways を access to major roads と言い換えている。`},
+     {q:`The word "create" in the article is closest in meaning to`,o:[`generate`,`invent`,`draw`,`decorate`],ex:`create jobs「雇用を生む」。generate「生み出す」が近い。`}]},
+{id:'p7s-10',u:'p7s',docs:[{h:'招待状',t:`You're Invited!
+
+Westfield Marketing celebrates its 20th anniversary
+Friday, October 17, 6:00-9:00 P.M.
+The Grand Room, Oakwood Hotel
+
+Join us for an evening of dinner, music, and a short presentation on the company's history by founder Alan Wright. Employees are welcome to bring one guest.
+
+Please reply to Jenny Park in General Affairs by October 3 to let us know how many people will attend.`}],
+ qs:[{q:`Why is the event being held?`,o:[`To mark a company milestone`,`To welcome a new president`,`To launch a product`,`To raise money for charity`],ex:`創立20周年のお祝い。anniversary を milestone「節目」と言い換えている。`},
+     {q:`Who will give a talk?`,o:[`The founder of the company`,`A hotel manager`,`Ms. Park`,`A famous musician`],ex:`presentation ... by founder Alan Wright。創業者が話す。`},
+     {q:`What are employees asked to do by October 3?`,o:[`Tell Ms. Park the number of attendees`,`Pay a fee`,`Prepare a presentation`,`Book a hotel room`],ex:`何人来るかをパークさんに知らせる。`}]},
+{id:'p7d-3',u:'p7d',docs:[{h:'ウェブページ',t:`Meadow Business Center
+Meeting Room Rates (per hour)
+
+Room A: up to 10 people, $30
+Room B: up to 25 people, $55
+Room C: up to 60 people, $90
+
+All rooms include Wi-Fi and a whiteboard. Projectors can be rented for $15 per day. A 20% discount applies to bookings of four hours or more.`},{h:'Eメール',t:`To: Meadow Business Center
+From: Daniel Ross
+Date: September 2
+Subject: Room booking
+
+Hello,
+
+I would like to book a room for a training session on September 18. There will be 20 participants, and the session will run from 1 P.M. to 3 P.M. We will also need a projector.
+
+Could you also tell me if there is a café in the building where participants can buy coffee?
+
+Daniel Ross`}],
+ qs:[{q:`Which room will Mr. Ross most likely book?`,o:[`Room B`,`Room A`,`Room C`,`A room at another center`],ex:`参加は20人。10人までのAでは入らず、25人までのBで足りる。`},
+     {q:`How much will Mr. Ross most likely pay in total?`,o:[`$125`,`$110`,`$103`,`$88`],ex:`Bは1時間55ドルで2時間なら110ドル。プロジェクター15ドルを足して125ドル。4時間未満なので割引はない。`},
+     {q:`What does Mr. Ross ask about?`,o:[`A place to buy drinks`,`Parking`,`The Wi-Fi password`,`The cancellation policy`],ex:`建物にコーヒーを買えるカフェがあるかをたずねている。`},
+     {q:`What is indicated about the rooms?`,o:[`They all have a whiteboard.`,`They are all free on weekends.`,`They can hold up to 100 people.`,`They all include a projector.`],ex:`All rooms include Wi-Fi and a whiteboard。プロジェクターは別料金。`}]},
+{id:'p7d-4',u:'p7d',docs:[{h:'請求書',t:`Greenleaf Garden Supply
+Invoice #4471
+Customer: Hana Sato
+Date: May 12
+
+Ceramic flower pot (large) / 2 / $36.00
+Tomato seeds / 3 packs / $9.00
+Garden gloves / 1 pair / $12.00
+Total: $57.00
+
+Delivery: May 15`},{h:'Eメール',t:`To: Greenleaf Garden Supply
+From: Hana Sato
+Date: May 16
+Subject: Invoice #4471
+
+Hello,
+
+My order arrived yesterday as scheduled. However, one of the flower pots was cracked. I have attached a photo. Could you send a replacement? I would prefer that to a refund, since I need it for planting this weekend.
+
+Also, I noticed that I was charged for three packs of seeds, but I only received two.
+
+Hana Sato`}],
+ qs:[{q:`When did Ms. Sato receive her order?`,o:[`On May 15`,`On May 12`,`On May 16`,`On May 18`],ex:`メールは5月16日で「昨日、予定どおり届いた」。請求書の配達日も5月15日。`},
+     {q:`What does Ms. Sato request?`,o:[`A new flower pot`,`A full refund`,`A discount on her next order`,`A different color of gloves`],ex:`割れた鉢の代わりを送ってほしい。返金より交換がいいと書いている。`},
+     {q:`Which item is mentioned as missing?`,o:[`Tomato seeds`,`Garden gloves`,`A flower pot`,`A photo`],ex:`種は3袋分請求されたのに2袋しか届いていない。`},
+     {q:`How much was one pack of seeds?`,o:[`$3.00`,`$9.00`,`$4.50`,`$12.00`],ex:`3袋で9ドルなので1袋3ドル。`}]}
 ];
 
 /* ===================== 索引 ===================== */
@@ -2659,6 +2795,43 @@ const CLUE={
 'p7d-2-2':[['Express shipping (2 business days): $12','速達は12ドル'],['a desk lamp ($38)','38ドル。50ドルを超えない'],['Standard shipping (5-7 business days): $5','通常は5ドル。差額は7ドル']],
 'p7d-2-3':[['available only for orders placed before noon','before noon は in the morning']],
 'p7d-2-4':[['Return shipping is free if the item is defective','defective は has a fault']],
+"p6-4-1":[["next month", "来月。未来"], ["over the weekend of August 2", "これから行う日"]],
+"p6-4-2":[["into the boxes provided by Friday afternoon", "箱づめの話"], ["Boxes should be clearly", "次も箱の話"]],
+"p6-4-3":[["Boxes should be clearly", "be ＋ 過去分詞。受け身"], ["with your name", "何を書くか"]],
+"p6-4-4":[["do not hesitate to", "to ＋ 原形"]],
+"p6-5-1":[["This letter is to", "手紙の目的"], ["your reservation", "予約は確認するもの"]],
+"p6-5-2":[["and 10:00 A.M.", "A and B の形"]],
+"p6-5-3":[["Breakfast is included in the room rate", "宿泊の案内が続く"], ["Check-in begins at 3 P.M.", "うしろも案内"]],
+"p6-5-4":[["We look forward to", "to のあとは -ing"]],
+"p6-6-1":[["Most items", "主語。動詞が要る"], ["between $1 and $3", "値段"]],
+"p6-6-2":[["will be used to", "to ＋ 原形"]],
+"p6-6-3":[["Volunteers are also needed", "also。前にも呼びかけがある"]],
+"p6-6-4":[["in volunteering", "interested in 〜"]],
+"p6-7-1":[["Beginning June 1", "ここから変わる"], ["This change", "変更の話"]],
+"p6-7-2":[["fresher vegetables", "よい点1"], ["will remain the same", "よい点2"]],
+"p6-7-3":[["will remain the same", "よい点の話のあと"], ["If this new schedule", "合わない人への案内"]],
+"p6-7-4":[["If this new schedule is not", "be動詞のあと"], ["for you", "convenient for 人"]],
+"p7s-7-1":[["has been moved from 2 P.M. to 11 A.M.", "時間の変更"]],
+"p7s-7-2":[["I might be a little late", "直前の発言"], ["That's OK.", "遅れてもかまわない"]],
+"p7s-7-3":[["you can cover the pricing", "ベイカーさんの担当"], ["I'll start with the product demonstration", "実演はキムさん"]],
+"p7s-8-1":[["training new staff, ordering stock, and organizing monthly author events", "書いてある3つ。残りが答え"]],
+"p7s-8-2":[["at least two years of retail experience", "必須の条件"], ["a plus but not required", "必須ではない"]],
+"p7s-8-3":[["send a resume and a cover letter to Maria Lopez", "documents の言い換え"]],
+"p7s-9-1":[["will build a new factory", "facility の言い換え"]],
+"p7s-9-2":[["is scheduled to be completed in two years", "終わるとき"], ["Construction will begin this summer", "始まるとき。ひっかけ"]],
+"p7s-9-3":[["its location near major highways", "major roads の言い換え"]],
+"p7s-9-4":[["create about 600 jobs", "雇用を生む"]],
+"p7s-10-1":[["celebrates its 20th anniversary", "milestone の言い換え"]],
+"p7s-10-2":[["by founder Alan Wright", "話すのは創業者"]],
+"p7s-10-3":[["by October 3", "期限"], ["how many people will attend", "the number of attendees の言い換え"]],
+"p7d-3-1":[["There will be 20 participants", "人数"], ["Room B: up to 25 people", "20人が入る部屋"]],
+"p7d-3-2":[["from 1 P.M. to 3 P.M.", "2時間"], ["Projectors can be rented for $15 per day", "プロジェクター代"], ["four hours or more", "割引は4時間から。今回は対象外"]],
+"p7d-3-3":[["a café in the building where participants can buy coffee", "drinks の言い換え"]],
+"p7d-3-4":[["All rooms include Wi-Fi and a whiteboard", "全部屋にある"]],
+"p7d-4-1":[["Date: May 16", "メールの日付"], ["arrived yesterday as scheduled", "その前日"], ["Delivery: May 15", "予定の配達日"]],
+"p7d-4-2":[["Could you send a replacement?", "交換を頼む"], ["I would prefer that to a refund", "返金ではない"]],
+"p7d-4-3":[["charged for three packs of seeds", "請求は3袋"], ["I only received two", "届いたのは2袋"]],
+"p7d-4-4":[["Tomato seeds / 3 packs / $9.00", "3袋で9ドル"]],
 "pos-11":[["a", "冠詞"], ["copy", "名詞。前は形容詞"]],
 "pos-12":[["her", "所有格。あとは名詞"], ["to the company", "dedication to 〜"]],
 "pos-13":[["busy", "形容詞。飾るのは副詞"]],
@@ -2801,7 +2974,7 @@ const uname=u=>u.part?('Part '+u.part+' '+u.name):u.name;
 function today(){const n=new Date();return Math.floor((n.getTime()-n.getTimezoneOffset()*6e4-4*36e5)/DAY)}
 function fresh(){return{v:1,updatedAt:0,xp:0,streak:0,best:0,freezes:0,lastDone:null,
   day:{key:today(),done:0,correct:0,total:0,kin:false,w:0,b:0},quota:5,nextQuota:null,trigger:'',setup:false,
-  testDate:'2026-11-15',kinOn:false,easy:{1:false,2:false,3:false},kin:{pos:1,pace:50},cards:{},hist:{},lastUnit:''}}
+  testDate:'2026-11-15',kinOn:false,easy:{1:false,2:false,3:false},kin:{pos:1,pace:50},cards:{},hist:{},ulog:{},lastUnit:''}}
 function fix(s){const f=fresh();s=Object.assign(f,s||{});s.kin=Object.assign({pos:1,pace:50},s.kin);s.easy=Object.assign({1:false,2:false,3:false},s.easy);if(s.easyOn){s.easy={1:true,2:true,3:true};delete s.easyOn}s.day=Object.assign({key:today(),done:0,correct:0,total:0,kin:false,w:0,b:0},s.day);return s}
 let S=fresh(), view='home', sess=null, done=null, openTips={}, resetArm=false, syncState='この端末に保存';
 function loadLocal(){try{const t=localStorage.getItem(KEY);if(t)S=fix(JSON.parse(t))}catch(e){}}
@@ -2860,7 +3033,8 @@ function answer(k){const it=sess.items[sess.i];if(it.pick!=null)return;const t=t
   it.pick=k;it.ok=it.order[k]===0;it.ms=Date.now()-sess.t0;
   const c=S.cards[it.id]||{b:0,d:t,n:0,w:0};c.n++;
   if(it.ok){c.b=Math.min(c.b+1,5);c.d=t+IV[c.b]}else{c.b=0;c.d=t;c.w++}
-  S.cards[it.id]=c;S.day.total++;if(it.ok)S.day.correct++;save();render();
+  S.cards[it.id]=c;S.day.total++;if(it.ok)S.day.correct++;
+  const L=S.ulog[S.day.key]||(S.ulog[S.day.key]={}),a=L[sess.u]||(L[sess.u]=[0,0,0]);a[0]++;if(!it.ok)a[1]++;a[2]+=Math.min(it.ms,180000);save();render();
   const fb=document.getElementById('fb');if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function next(){if(sess.i<sess.items.length-1){sess.i++;sess.t0=Date.now();render();if(!sess.set)window.scrollTo(0,0);else{const s=document.getElementById('qtop');if(s)s.scrollIntoView({block:'start'})}}else finish()}
 function finish(){const n=sess.items.length,ok=sess.items.filter(x=>x.ok).length;const before=level().lv;
@@ -2870,6 +3044,7 @@ function finish(){const n=sess.items.length,ok=sess.items.filter(x=>x.ok).length
     if(S.streak%7===0&&S.freezes<2){S.freezes++;freeze=true}}
   S.xp+=xp+dayBonus;S.hist[S.day.key]={s:S.day.done,q:S.quota,c:S.day.correct,t:S.day.total};
   const keys=Object.keys(S.hist).map(Number).sort((a,b)=>a-b);while(keys.length>120)delete S.hist[keys.shift()];
+  const lk=Object.keys(S.ulog).map(Number).sort((a,b)=>a-b);while(lk.length>60)delete S.ulog[lk.shift()];
   done={u:sess.u,w:isW,n,ok,xp,bonus,dayBonus,streakUp,freeze,lvUp:level().lv>before};sess=null;save();render();window.scrollTo(0,0)}
 
 /* ===================== 描画 ===================== */
@@ -2928,10 +3103,26 @@ function vUnits(){const lk=locked();let h=`<div class="head"><h1>ユニット</h
   h+=`<p class="sub">${lk?'今日の分は終わっています。要点はいつでも読めます。':`ここから解いても、今日の${S.quota}本に数えます。`}</p>`;
   return h}
 
+function ulogSum(u,from){let n=0,w=0,ms=0;Object.keys(S.ulog).forEach(k=>{if(+k<from)return;const a=S.ulog[k][u];if(a){n+=a[0];w+=a[1];ms+=a[2]}});return{n,w,ms}}
+function qLabel(it){if(it.u&&UNIT[it.u].part===5)return esc(it.q).replace(/-{4,}/,'<span class="gap">＿＿＿</span>');
+  const sid=it.id.replace(/-\d+$/,''),set=SETS.find(x=>x.id===sid);return it.q?esc(it.q):`${esc(set.docs[0].h)}の空所${it.n}`}
+function vWeak(){const t=today(),MIN=5;let h=`<div class="sec line"><h2>苦手</h2>`;
+  const rows=UNITS.filter(u=>u.part>0).map(u=>{let n=0,w=0;BYUNIT[u.id].forEach(id=>{const c=S.cards[id];if(c){n+=c.n;w+=c.w}});
+    const r7=ulogSum(u.id,t-6),all=ulogSum(u.id,0);return{u,n,r:n?(n-w)/n:1,r7,sec:all.n?all.ms/all.n/1000:null}}).filter(x=>x.n>=MIN).sort((a,b)=>a.r-b.r);
+  if(!rows.length)h+=`<p class="sub">各ユニットを${MIN}問以上解くと、正答率の低い順に出ます。</p>`;
+  else h+=`<ol class="weak">${rows.slice(0,3).map(x=>{const slow=x.sec!=null&&x.sec>x.u.per;
+    return `<li><div class="row between"><b>${uname(x.u)}</b><button class="btn" data-act="start" data-v="${x.u.id}"${locked()?' disabled':''}>解く</button></div>
+    <p class="sub num">正答率 <b class="${x.r<0.6?'bad':''}">${Math.round(x.r*100)}%</b>（${x.n}問）${x.r7.n?`　この7日 ${Math.round((x.r7.n-x.r7.w)/x.r7.n*100)}%`:''}${x.sec!=null?`　平均 <b class="${slow?'bad':''}">${Math.round(x.sec)}秒</b>／目安${x.u.per}秒`:''}</p></li>`}).join('')}</ol>`;
+  const miss=Object.entries(S.cards).filter(([id,c])=>c.w>0&&ITEM[id]&&!isWU(ITEM[id].u)).sort((a,b)=>b[1].w-a[1].w||a[1].b-b[1].b).slice(0,5);
+  if(miss.length)h+=`<h3>よく間違える問題</h3><ol class="miss">${miss.map(([id,c])=>{const it=ITEM[id];return `<li><span class="lab">${uname(UNIT[it.u])}・${c.w}回</span><span class="en">${qLabel(it)}</span><small>正解 <b class="en">${esc(it.o[0])}</b></small></li>`}).join('')}</ol>`;
+  const wm=Object.entries(S.cards).filter(([id,c])=>c.w>0&&ITEM[id]&&isWU(ITEM[id].u)).sort((a,b)=>b[1].w-a[1].w||a[1].b-b[1].b).slice(0,8);
+  if(wm.length)h+=`<h3>よく間違える単語</h3><ul class="wmiss">${wm.map(([id,c])=>{const it=ITEM[id];return `<li><span class="en">${esc(it.w)}</span><small>${esc(it.ja)}・${c.w}回</small></li>`}).join('')}</ul>`;
+  return h+`</div>`}
 function vRecord(){const L=level();let tot=0,w=0;Object.values(S.cards).forEach(c=>{tot+=c.n;w+=c.w});
   let h=`<div class="head"><h1>記録</h1><div class="rank">${L.title}<br><span class="lab">Lv.${L.lv}</span></div></div>`;
   h+=`<div class="sec"><div class="figs"><div><span class="lab">最長連続</span><b>${S.best}<small> 日</small></b></div><div><span class="lab">解いた数</span><b>${tot}<small> 問</small></b></div><div><span class="lab">正答率</span><b>${tot?Math.round((tot-w)/tot*100):'–'}<small> %</small></b></div></div>
     <div><div class="row between"><span class="lab">次の段まで</span><span class="sub num">${L.cur} / ${L.need} XP</span></div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div></div></div>`;
+  h+=vWeak();
   h+=`<div class="sec line"><h2>ユニット別の正答率</h2>${UNITS.map(u=>{let n=0,ww=0;BYUNIT[u.id].forEach(id=>{const c=S.cards[id];if(c){n+=c.n;ww+=c.w}});const r=n?Math.round((n-ww)/n*100):0;return `<div><div class="row between"><span>${uname(u)}</span><span class="sub num">${n?r+'%':'—'}</span></div><div class="bar" style="margin-top:4px"><i style="width:${r}%"></i></div></div>`}).join('')}</div>`;
   h+=`<div class="sec line"><h2>なぜこの作りか</h2><ul class="why">
    <li>全部が問題形式。読み直すより、思い出すほうが残る。<small>Roediger &amp; Karpicke 2006</small></li>
