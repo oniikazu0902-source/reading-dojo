@@ -162,6 +162,13 @@ input,select{font:inherit;color:var(--ink);background:var(--box);border:1px soli
 .wmiss .en{font-family:var(--f-en);font-size:15px;margin-right:6px}
 .wmiss small{color:var(--sub);font-size:12px}
 .sec h3{font-size:14px;margin:14px 0 4px;color:var(--sub);font-weight:500}
+.readbox{display:grid;gap:10px;margin:18px 0}
+.rd{margin:10px 0 0}
+.xcode{width:100%;font:12px/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--rule);background:var(--box);color:var(--ink);border-radius:4px;box-sizing:border-box;word-break:break-all}
+.spd{display:grid;gap:6px;margin:12px 0 6px}
+.spd>div{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center}
+.spd .bar{position:relative}
+.spd .bar b{position:absolute;top:-4px;width:1px;height:11px;background:var(--red)}
 .why{margin:0;padding:0;list-style:none;font-size:14px}
 .why li{padding:8px 0;border-top:1px solid var(--rule)}
 .why small{color:var(--sub);display:block}
@@ -1956,6 +1963,7 @@ Hana Sato`}],
 
 /* ===================== 索引 ===================== */
 const UNIT={}; UNITS.forEach(u=>UNIT[u.id]=u);
+UNIT.miss={id:'miss',part:5,name:'苦手の解き直し',per:20,tips:[]};
 const ITEM={}, BYUNIT={}, SETBY={}, WBIDS=[];let WDIDS=[];
 function syncWB(){const e=S.easy||{};BYUNIT.basic=WBIDS.filter(id=>e[ITEM[id].k])}
 UNITS.forEach(u=>{BYUNIT[u.id]=[];SETBY[u.id]=[]});
@@ -2974,9 +2982,9 @@ const uname=u=>u.part?('Part '+u.part+' '+u.name):u.name;
 function today(){const n=new Date();return Math.floor((n.getTime()-n.getTimezoneOffset()*6e4-4*36e5)/DAY)}
 function fresh(){return{v:1,updatedAt:0,xp:0,streak:0,best:0,freezes:0,lastDone:null,
   day:{key:today(),done:0,correct:0,total:0,kin:false,w:0,b:0},quota:5,nextQuota:null,trigger:'',setup:false,
-  testDate:'2026-11-15',kinOn:false,easy:{1:false,2:false,3:false},kin:{pos:1,pace:50},cards:{},hist:{},ulog:{},lastUnit:''}}
+  testDate:'2026-11-15',kinOn:false,easy:{1:false,2:false,3:false},kin:{pos:1,pace:50},cards:{},hist:{},ulog:{},speed:true,wpm:[],lastUnit:''}}
 function fix(s){const f=fresh();s=Object.assign(f,s||{});s.kin=Object.assign({pos:1,pace:50},s.kin);s.easy=Object.assign({1:false,2:false,3:false},s.easy);if(s.easyOn){s.easy={1:true,2:true,3:true};delete s.easyOn}s.day=Object.assign({key:today(),done:0,correct:0,total:0,kin:false,w:0,b:0},s.day);return s}
-let S=fresh(), view='home', sess=null, done=null, openTips={}, resetArm=false, syncState='この端末に保存';
+let S=fresh(), view='home', sess=null, done=null, openTips={}, resetArm=false, xfer=null, xmsg='', syncState='この端末に保存';
 function loadLocal(){try{const t=localStorage.getItem(KEY);if(t)S=fix(JSON.parse(t))}catch(e){}}
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let cloud=null,busy=false,dirty=false;
@@ -3006,6 +3014,19 @@ function level(){let xp=S.xp,lv=1,need=150;while(xp>=need){xp-=need;lv++;need=10
 /* URL に ?free を付けて開くと上限なし（この端末で覚える）。?free=0 で元に戻す */
 const FREE=(()=>{let f=false;try{f=localStorage.getItem('reading-dojo-free')==='1'}catch(e){}
   const m=/[?#&]free(=([^&#]*))?/.exec(location.search+location.hash);if(m){f=m[2]!=='0'&&m[2]!=='off';try{localStorage.setItem('reading-dojo-free',f?'1':'0')}catch(e){}}return f})();
+function exportCode(){return 'RD1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function mergeState(a,b){const m=JSON.parse(JSON.stringify(a));
+  Object.entries(b.cards||{}).forEach(([id,c])=>{const o=m.cards[id];if(!o||c.n>o.n||(c.n===o.n&&c.d>o.d))m.cards[id]=c});
+  Object.entries(b.hist||{}).forEach(([k,h])=>{const o=m.hist[k];if(!o||(h.t||0)>(o.t||0))m.hist[k]=h});
+  Object.entries(b.ulog||{}).forEach(([k,L])=>{const o=m.ulog[k];const sum=x=>Object.values(x||{}).reduce((n,v)=>n+v[0],0);if(!o||sum(L)>sum(o))m.ulog[k]=L});
+  const seen=new Set(m.wpm.map(x=>x.k+x.id+x.s));(b.wpm||[]).forEach(x=>{if(!seen.has(x.k+x.id+x.s))m.wpm.push(x)});m.wpm.sort((x,y)=>x.k-y.k);m.wpm=m.wpm.slice(-100);
+  m.xp=Math.max(a.xp,b.xp||0);m.best=Math.max(a.best,b.best||0);
+  if((b.lastDone||0)>(a.lastDone||0)){m.streak=b.streak;m.lastDone=b.lastDone;m.freezes=b.freezes}
+  if(b.day&&b.day.key===a.day.key&&b.day.done>a.day.done)m.day=Object.assign({},a.day,b.day);
+  return m}
+function importCode(txt){txt=(txt||'').trim();if(!txt.startsWith('RD1:'))return '記録のコードではないようです。RD1: で始まる文字を全部貼ってください。';
+  let b;try{b=fix(JSON.parse(decodeURIComponent(escape(atob(txt.slice(4))))))}catch(e){return 'コードが途中で切れているようです。もう一度全部コピーしてください。'}
+  const before=Object.keys(S.cards).length;S=fix(mergeState(S,b));save();return `取り込みました。解いた問題の記録が ${before} 件から ${Object.keys(S.cards).length} 件になりました。`}
 function locked(){return !FREE&&S.day.done>=S.quota}
 function wLocked(u){return !FREE&&(u==='basic'?S.day.b:S.day.w)>=WSETS}
 const isWU=u=>UNIT[u].part===0;
@@ -3025,16 +3046,18 @@ function pickSet(u){const t=today();const rank=s=>{let r=0,un=0,mind=1e9;s.qs.fo
   return shuffle(SETBY[u]).sort((a,b)=>rank(a)-rank(b))[0]}
 
 /* ===================== セッション ===================== */
-function start(u){syncWB();rollover();const unit=UNIT[u];let set=null,ids;
+function missIds(){return Object.entries(S.cards).filter(([id,c])=>c.w>0&&c.b<2&&ITEM[id]&&ITEM[id].q&&UNIT[ITEM[id].u].part===5).sort((a,b)=>b[1].w-a[1].w||a[1].b-b[1].b).slice(0,10).map(x=>x[0])}
+function docWords(set){return set.docs.reduce((n,d)=>n+d.t.split(/\s+/).filter(w=>/[A-Za-z]/.test(w)).length,0)}
+function start(u,sid){syncWB();rollover();const unit=UNIT[u];let set=null,ids;
   if(isWU(u)){if(wLocked(u)||!BYUNIT[u].length)return;ids=pickWords(u)}
-  else{if(locked())return;if(unit.part===5)ids=pick5(u);else{set=pickSet(u);ids=set.qs.map(q=>q.id)}}
-  sess={u,set,i:0,items:ids.map(id=>({id,opts:isWU(u)?wordOpts(id):ITEM[id].o,order:shuffle([0,1,2,3]),pick:null,ok:null,ms:0})),t0:Date.now()};done=null;render();window.scrollTo(0,0)}
+  else{if(locked())return;if(u==='miss'){ids=missIds();if(!ids.length)return}else if(unit.part===5)ids=pick5(u);else{set=sid?SETS.find(x=>x.id===sid):pickSet(u);ids=set.qs.map(q=>q.id)}}
+  sess={u,set,i:0,items:ids.map(id=>({id,opts:isWU(u)?wordOpts(id):ITEM[id].o,order:shuffle([0,1,2,3]),pick:null,ok:null,ms:0})),t0:Date.now()};if(set&&unit.part===7&&S.speed){sess.read=true;sess.r0=Date.now()}done=null;render();window.scrollTo(0,0)}
 function answer(k){const it=sess.items[sess.i];if(it.pick!=null)return;const t=today();
   it.pick=k;it.ok=it.order[k]===0;it.ms=Date.now()-sess.t0;
   const c=S.cards[it.id]||{b:0,d:t,n:0,w:0};c.n++;
   if(it.ok){c.b=Math.min(c.b+1,5);c.d=t+IV[c.b]}else{c.b=0;c.d=t;c.w++}
   S.cards[it.id]=c;S.day.total++;if(it.ok)S.day.correct++;
-  const L=S.ulog[S.day.key]||(S.ulog[S.day.key]={}),a=L[sess.u]||(L[sess.u]=[0,0,0]);a[0]++;if(!it.ok)a[1]++;a[2]+=Math.min(it.ms,180000);save();render();
+  const L=S.ulog[S.day.key]||(S.ulog[S.day.key]={}),uu=ITEM[it.id].u||sess.u,a=L[uu]||(L[uu]=[0,0,0]);a[0]++;if(!it.ok)a[1]++;a[2]+=Math.min(it.ms,180000);save();render();
   const fb=document.getElementById('fb');if(fb&&fb.scrollIntoView)fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function next(){if(sess.i<sess.items.length-1){sess.i++;sess.t0=Date.now();render();if(!sess.set)window.scrollTo(0,0);else{const s=document.getElementById('qtop');if(s)s.scrollIntoView({block:'start'})}}else finish()}
 function finish(){const n=sess.items.length,ok=sess.items.filter(x=>x.ok).length;const before=level().lv;
@@ -3114,7 +3137,8 @@ function vWeak(){const t=today(),MIN=5;let h=`<div class="sec line"><h2>苦手</
     return `<li><div class="row between"><b>${uname(x.u)}</b><button class="btn" data-act="start" data-v="${x.u.id}"${locked()?' disabled':''}>解く</button></div>
     <p class="sub num">正答率 <b class="${x.r<0.6?'bad':''}">${Math.round(x.r*100)}%</b>（${x.n}問）${x.r7.n?`　この7日 ${Math.round((x.r7.n-x.r7.w)/x.r7.n*100)}%`:''}${x.sec!=null?`　平均 <b class="${slow?'bad':''}">${Math.round(x.sec)}秒</b>／目安${x.u.per}秒`:''}</p></li>`}).join('')}</ol>`;
   const miss=Object.entries(S.cards).filter(([id,c])=>c.w>0&&ITEM[id]&&!isWU(ITEM[id].u)).sort((a,b)=>b[1].w-a[1].w||a[1].b-b[1].b).slice(0,5);
-  if(miss.length)h+=`<h3>よく間違える問題</h3><ol class="miss">${miss.map(([id,c])=>{const it=ITEM[id];return `<li><span class="lab">${uname(UNIT[it.u])}・${c.w}回</span><span class="en">${qLabel(it)}</span><small>正解 <b class="en">${esc(it.o[0])}</b></small></li>`}).join('')}</ol>`;
+  const mi=missIds();
+  if(miss.length)h+=`<h3>よく間違える問題</h3>${mi.length?`<div><button class="btn" data-act="start" data-v="miss"${locked()?' disabled':''}>Part 5 をまとめて解き直す（${mi.length}問）</button></div>`:''}<ol class="miss">${miss.map(([id,c])=>{const it=ITEM[id],sid=it.q&&UNIT[it.u].part===5?null:id.replace(/-\d+$/,'');return `<li><span class="lab">${uname(UNIT[it.u])}・${c.w}回</span><span class="en">${qLabel(it)}</span><small>正解 <b class="en">${esc(it.o[0])}</b>${sid?`　<button class="link" data-act="startset" data-v="${sid}"${locked()?' disabled':''}>このセットを解く</button>`:''}</small></li>`}).join('')}</ol>`;
   const wm=Object.entries(S.cards).filter(([id,c])=>c.w>0&&ITEM[id]&&isWU(ITEM[id].u)).sort((a,b)=>b[1].w-a[1].w||a[1].b-b[1].b).slice(0,8);
   if(wm.length)h+=`<h3>よく間違える単語</h3><ul class="wmiss">${wm.map(([id,c])=>{const it=ITEM[id];return `<li><span class="en">${esc(it.w)}</span><small>${esc(it.ja)}・${c.w}回</small></li>`}).join('')}</ul>`;
   return h+`</div>`}
@@ -3123,6 +3147,9 @@ function vRecord(){const L=level();let tot=0,w=0;Object.values(S.cards).forEach(
   h+=`<div class="sec"><div class="figs"><div><span class="lab">最長連続</span><b>${S.best}<small> 日</small></b></div><div><span class="lab">解いた数</span><b>${tot}<small> 問</small></b></div><div><span class="lab">正答率</span><b>${tot?Math.round((tot-w)/tot*100):'–'}<small> %</small></b></div></div>
     <div><div class="row between"><span class="lab">次の段まで</span><span class="sub num">${L.cur} / ${L.need} XP</span></div><div class="bar" style="margin-top:6px"><i style="width:${Math.round(L.cur/L.need*100)}%"></i></div></div></div>`;
   h+=vWeak();
+  if(S.wpm.length){const last=S.wpm.slice(-8),wp=x=>Math.round(x.w/x.s*60),avg=a=>Math.round(a.reduce((n,x)=>n+wp(x),0)/a.length),mx=Math.max(250,...last.map(wp));
+    h+=`<div class="sec line"><h2>読む速さ</h2><div class="figs"><div><span class="lab">最近5回</span><b>${avg(S.wpm.slice(-5))}<small> 語/分</small></b></div><div><span class="lab">最高</span><b>${Math.max(...S.wpm.map(wp))}<small> 語/分</small></b></div><div><span class="lab">目安</span><b>150<small> 語/分</small></b></div></div>
+    <div class="spd">${last.map(x=>`<div><span class="sub num">${wp(x)}</span><div class="bar"><i style="width:${Math.min(100,Math.round(wp(x)/mx*100))}%"></i><b style="left:${Math.round(150/mx*100)}%"></b></div></div>`).join('')}</div><p class="sub">Part 7 を時間内に解き切るには、1分に150語くらいが目安です。</p></div>`}
   h+=`<div class="sec line"><h2>ユニット別の正答率</h2>${UNITS.map(u=>{let n=0,ww=0;BYUNIT[u.id].forEach(id=>{const c=S.cards[id];if(c){n+=c.n;ww+=c.w}});const r=n?Math.round((n-ww)/n*100):0;return `<div><div class="row between"><span>${uname(u)}</span><span class="sub num">${n?r+'%':'—'}</span></div><div class="bar" style="margin-top:4px"><i style="width:${r}%"></i></div></div>`}).join('')}</div>`;
   h+=`<div class="sec line"><h2>なぜこの作りか</h2><ul class="why">
    <li>全部が問題形式。読み直すより、思い出すほうが残る。<small>Roediger &amp; Karpicke 2006</small></li>
@@ -3139,6 +3166,12 @@ function vSetup(){let h=`<div class="head"><h1>設定</h1></div>`;
   h+=`<div class="sec line"><h2>試験日</h2><div><label for="testdate">次に受ける日</label><input id="testdate" type="date" value="${esc(S.testDate)}"></div></div>`;
   h+=`<div class="sec line"><h2>基本語</h2><p class="sub">易しい語として外した${WB.length}語です。入れた種類は、ホームとユニットの「基本語」で本編とは別に練習できます。例文はありません。</p>${[1,2,3].map(k=>{const n=WB.filter(r=>r[3]===k).length,on=S.easy[k];return `<div class="row between"><div class="grow"><b>${k}. ${WBK[k][0]}</b><p class="sub">${n}語・${WBK[k][1]}</p></div><div class="chips"><button class="chip${on?' on':''}" data-act="easy" data-v="${k}1">入れる</button><button class="chip${on?'':' on'}" data-act="easy" data-v="${k}0">入れない</button></div></div>`}).join('')}</div>`;
   h+=`<div class="sec line"><h2>金フレの記録</h2><div class="chips"><button class="chip${S.kinOn?' on':''}" data-act="kinon" data-v="1">使う</button><button class="chip${S.kinOn?'':' on'}" data-act="kinon" data-v="0">使わない</button></div>${S.kinOn?`<div class="row wrap"><div><label for="kinpos">今日の開始番号</label><input id="kinpos" type="number" min="1" max="1000" value="${S.kin.pos}" style="width:110px"></div><div><label for="kinpace">1日の語数</label><select id="kinpace">${[30,50,100].map(n=>`<option${S.kin.pace===n?' selected':''}>${n}</option>`).join('')}</select></div></div>`:''}</div>`;
+  h+=`<div class="sec line"><h2>読む速さ</h2><p class="sub">Part 7 で、問題の前に文書を読む時間を測ります。</p><div class="chips"><button class="chip${S.speed?' on':''}" data-act="speed" data-v="1">測る</button><button class="chip${S.speed?'':' on'}" data-act="speed" data-v="0">測らない</button></div></div>`;
+  h+=`<div class="sec line"><h2>記録の引っ越し</h2><p class="sub">アプリ版とホーム画面版（reading.uketo.me）の記録は別々です。片方で書き出したコードを、もう片方で読み込むと合わさります。消える記録はありません。</p>
+    <div class="chips"><button class="chip${xfer==='out'?' on':''}" data-act="xfer" data-v="out">書き出す</button><button class="chip${xfer==='in'?' on':''}" data-act="xfer" data-v="in">読み込む</button></div>
+    ${xfer==='out'?`<textarea id="xcode" class="xcode" readonly rows="4">${esc(exportCode())}</textarea><div><button class="btn" data-act="xcopy">コピー</button></div>`:''}
+    ${xfer==='in'?`<textarea id="xcode" class="xcode" rows="4" placeholder="RD1: で始まるコードを貼る"></textarea><div><button class="btn" data-act="ximport">取り込む</button></div>`:''}
+    ${xmsg?`<p class="sub">${esc(xmsg)}</p>`:''}</div>`;
   h+=`<div class="sec line"><h2>データ</h2><p class="sub">${esc(syncState)}</p><div><button class="link" data-act="reset">${resetArm?'本当に消す（もう一度押す）':'記録をすべて消す'}</button></div></div>`;
   return h}
 
@@ -3149,6 +3182,8 @@ function vSess(){const it=sess.items[sess.i],q=ITEM[it.id],un=UNIT[sess.u],ans=i
     const t=cl?markup(d.t,cl,found,b6):b6(esc(d.t));
     h+=`<div class="doc"><span class="dh">${esc(d.h)}</span>${t}</div>`})}
   h+=`<div id="qtop"></div>`;
+  if(sess.read)return h+`<div class="readbox"><p class="sub">読み終えたら押してください。1分あたりの語数を記録します。</p><button class="btn pri" data-act="readdone">読み終えた</button></div>`;
+  if(sess.rd&&sess.i===0&&!ans)h+=`<p class="sub rd">読んだ速さ <b class="num">${sess.rd.wpm}</b> 語/分（${sess.rd.w}語・${sess.rd.s}秒、目安150語/分）</p>`;
   if(!ans)h+=`<div class="timer" title="目安の時間"><i style="animation-duration:${un.per}s"></i></div>`;
   if(un.part===0)h+=`<p class="stem"><span class="w">${esc(q.w)}</span>${q.ex?`<span class="ex cex">${exHtml(q)}</span><span class="leg"><span class="k-n">名詞</span><span class="k-v">動詞</span><span class="k-a">形容詞</span><span class="k-d">副詞</span></span>`:`<span class="leg"><span class="k-o">基本語</span></span>`}</p>`;
   else if(un.part===5)h+=`<p class="stem">${ans?markup(q.q.replace(/-{5,}/,'\u0001'),cl||[],found,x=>x.replace('\u0001',`<span class="ans">${esc(q.o[0])}</span>`)):blank(q.q)}</p>`;
@@ -3172,6 +3207,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='tab'){view=v;done=null;render();window.scrollTo(0,0)}
   else if(a==='start')start(v);
   else if(a==='ans')answer(+v);
+  else if(a==='startset'){const st=SETS.find(x=>x.id===v);if(st)start(st.u,v)}
+  else if(a==='readdone'&&sess&&sess.read){const sec=Math.max(1,Math.round((Date.now()-sess.r0)/1000)),w=docWords(sess.set),wpm=Math.round(w/sec*60);
+    sess.read=false;sess.rd={w,s:sec,wpm};sess.t0=Date.now();if(sec>=10&&wpm<=600)S.wpm.push({k:today(),id:sess.set.id,w,s:sec});if(S.wpm.length>100)S.wpm.shift();save();render()}
+  else if(a==='speed'){S.speed=v==='1';save();render()}
+  else if(a==='xfer'){xfer=xfer===v?null:v;xmsg='';render()}
+  else if(a==='xcopy'){const t=document.getElementById('xcode');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>{xmsg='コピーしました。';render()},()=>{xmsg=ok?'コピーしました。':'自動でコピーできませんでした。枠の中を長押しして全部コピーしてください。';render()});else{xmsg=ok?'コピーしました。':'枠の中を長押しして全部コピーしてください。';render()}}
+  else if(a==='ximport'){const t=document.getElementById('xcode');const r=importCode(t.value);xmsg=r;if(r.startsWith('取り込みました'))xfer=null;render()}
   else if(a==='next')next();
   else if(a==='quit'){sess=null;render()}
   else if(a==='tips'){openTips[v]=!openTips[v];render()}
