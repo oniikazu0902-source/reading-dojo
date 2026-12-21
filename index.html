@@ -26,7 +26,7 @@ history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>リーディング道場</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho:wght@500;700;800&family=Source+Serif+4:wght@400;600&family=Playfair+Display:wght@400;500&display=swap">
 <style>
 /* Layout: 紙の答案用紙。枠で囲まず余白と細い罫線で区切る。丸は赤ペン、選択はマークシートの楕円、達成は出席カードのはんこ。 */
 :root{
@@ -35,6 +35,7 @@ history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --f-head:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --f-en:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-num:"Playfair Display",var(--f-head);
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#16181d; --ink:#e9e7e1; --sub:#9b9fa9; --rule:#33363e; --pen:#8fb2f0; --red:#ff7461; --pencil:#c9ccd4; --box:#1d2026; --k-n:#8fb2f0; --k-v:#6fcf97; --k-a:#f0a95a; --k-d:#c9a0e8; color-scheme:dark } }
@@ -184,7 +185,7 @@ input,select{font:inherit;color:var(--ink);background:var(--box);border:1px soli
 .jcard h2{font-size:24px}
 .jstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .jst{border-left:3px solid var(--sage);padding-left:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.jst b{font-family:var(--f-en);font-weight:400;font-size:clamp(22px,7.4vw,34px);line-height:1.2;font-variant-numeric:oldstyle-nums;white-space:nowrap}
+.jst b{font-size:clamp(22px,7.4vw,34px);line-height:1.2;white-space:nowrap}
 .jst span{font-size:13px;color:var(--sub);line-height:1.4}
 .jbtns{display:flex;flex-wrap:wrap;gap:10px}
 .jbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--sage);background:transparent;border-radius:14px;padding:13px 20px;font-size:16px;font-weight:700}
@@ -198,6 +199,9 @@ input,select{font:inherit;color:var(--ink);background:var(--box);border:1px soli
 .bmk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule);background:none;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--sub)}
 .bmk.on{border-color:var(--jade);color:var(--jade);font-weight:700}
 .bmk.on svg,.jbtn.on svg{fill:currentColor}
+/* 数字だけ、欧文の明朝体（oldstyle figures）で表示する */
+.num,.figs b,.score,.jst b{font-family:var(--f-num);font-variant-numeric:oldstyle-nums}
+.jst b{font-weight:400}
 /* tab bar */
 #tabs{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));z-index:5}
 #tabs div{max-width:var(--uw,520px);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
